@@ -1,4 +1,5 @@
-// Maps $TLS to the greg-atc macros on the controller's SD card.
+// Maps $TLS to the standard Sienci ATC macros on the controller's SD card.
+// Only P numbers that mean the same thing in the Sienci set and greg-atc are used.
 // M6 is never touched: it goes to the controller and runs tc.macro.
 
 // Called by ncSender at load. There is nothing to configure.
@@ -9,10 +10,9 @@ function buildInitialConfig(raw) {
 function tlsSequence(tool) {
   return [
     'G65 P508',          // homing guard, first so a fault leaves the stored length alone
-    'G65 P110',          // stop the spindle and wait, P500 does not do this itself
-    `G65 P160 Q${tool}`, // forget the stored length so P500 has to measure
-    `G65 P500 Q${tool}`, // probe on the G59.3 setter, store the length, apply G43
-    '$#'                 // P160 reported the cleared length, report the new one
+    'M5',                // greg-atc P301 does not stop the spindle for a tool already loaded
+    `G65 P301 Q${tool}`, // pick and measure, only measures when the tool is already loaded
+    '$#'                 // report the new length to ncSender
   ];
 }
 
@@ -22,7 +22,7 @@ function onBeforeCommand(commands, context, settings) {
   );
   if (index === -1) return commands;
 
-  // P160 without a tool number clears EVERY stored length, so never send it one.
+  // P301 needs a real tool number.
   // Throwing makes ncSender refuse $TLS without sending anything.
   const tool = Number(context?.machineState?.tool);
   if (!Number.isInteger(tool) || tool < 1) {

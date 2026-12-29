@@ -1,11 +1,11 @@
 {
   "id": "com.gcormier.atc-tls",
   "name": "ATC Tool Length",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "2.0.175",
   "commands": "commands.js",
   "author": "Greg Cormier",
-  "description": "Maps $TLS to the greg-atc controller macros. Leaves M6 to tc.macro.",
+  "description": "Maps $TLS to standard Sienci ATC macros",
   "category": "utility",
   "priority": 50,
   "platforms": {

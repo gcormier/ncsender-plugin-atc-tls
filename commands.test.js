@@ -11,7 +11,7 @@ const run = (command, tool, isOriginal = true) => JSON.parse(JSON.stringify(
 
 assert.deepEqual(JSON.parse(JSON.stringify(sandbox.buildInitialConfig({}))), {});
 
-const expected = ['G65 P508', 'G65 P110', 'G65 P160 Q7', 'G65 P500 Q7', '$#'];
+const expected = ['G65 P508', 'M5', 'G65 P301 Q7', '$#'];
 for (const spelling of ['$TLS', ' $tls ']) {
   const out = run(spelling, 7);
   assert.deepEqual(out.map(c => c.command), expected);
