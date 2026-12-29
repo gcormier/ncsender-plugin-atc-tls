@@ -1,0 +1,16 @@
+{
+  "id": "com.gcormier.atc-tls",
+  "name": "ATC Tool Length",
+  "version": "0.1.0",
+  "minAppVersion": "2.0.175",
+  "commands": "commands.js",
+  "author": "Greg Cormier",
+  "description": "Maps $TLS to the greg-atc controller macros. Leaves M6 to tc.macro.",
+  "category": "utility",
+  "priority": 50,
+  "platforms": {
+    "pro-v2": "2.0.0"
+  },
+  "events": ["onBeforeCommand"],
+  "permissions": ["gcode.modify"]
+}
